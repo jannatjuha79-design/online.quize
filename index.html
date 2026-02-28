@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Enhanced Online Quiz App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="card">
+    <div class="sidebar">
+      <div>
+        <div class="brand">🎯 Online Quiz</div>
+        <div class="small">Simple, fast & local (no server needed)</div>
+      </div>
+
+      <div id="navHome" class="nav-btn active">🏠 হোম</div>
+      <div id="navQuiz" class="nav-btn">📝 কুইজ</div>
+      <div id="navAdd" class="nav-btn">➕ প্রশ্ন যোগ করো</div>
+      <div id="navResult" class="nav-btn">📊 ফলাফল</div>
+
+      <div style="margin-top:auto;width:100%">
+        <div class="small">Admin Login</div>
+        <div style="margin-top:8px" id="loginArea">
+          <div class="login-box" id="loginBox">
+            <div class="form-row"><label>Username</label><input id="username" type="text" placeholder="admin" value="admin" /></div>
+            <div class="form-row"><label>Password</label><input id="password" type="password" placeholder="2000" value="2000" /></div>
+            <div style="display:flex;gap:8px">
+              <button class="btn" id="loginBtn">লগইন</button>
+              <button class="btn secondary" id="logoutBtn" style="display:none">লগআউট</button>
+            </div>
+            <div class="muted" style="margin-top:8px">ডিফল্ট: username <b>admin</b>, password <b>2000</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="topbar">
+        <div>
+          <div class="greet">স্বাগতম! 👋</div>
+          <div class="mini">কুইজ সিস্টেম — প্রশ্ন যোগ ও পরীক্ষা করুন</div>
+        </div>
+        <div id="sessionInfo" class="mini muted">Logged out</div>
+      </div>
+
+      <div id="pageHome">
+        <div class="question-box">
+          <h2>কী আছে?</h2>
+          <p class="muted">এই অ্যাপে আপনি কুইজ খেলতে পারবেন, ১০টি প্রাথমিক প্রশ্ন আছে এবং admin হিসেবে লগইন করলে নতুন প্রশ্ন যোগ করতে পারবেন।</p>
+          <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn" id="startBtn">Quiz শুরু করো</button>
+            <button class="btn secondary" id="goAddBtn">প্রশ্ন যোগ করো (Admin)</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="pageQuiz" style="display:none">
+        <div class="question-box">
+          <div id="progress" class="muted">প্রশ্ন 1 / 10</div>
+          <div id="qTitle" class="q-title" style="margin-top:8px"></div>
+          <div id="options" class="options"></div>
+
+          <div class="controls">
+            <button class="btn secondary" id="prevBtn" style="display:none">⬅️ আগেরটি</button>
+            <button class="btn" id="nextBtn">পরেরটি ➡️</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="pageAdd" style="display:none">
+        <div class="add-box">
+          <h3>নতুন প্রশ্ন যোগ করো</h3>
+          <div class="muted" style="margin-bottom:8px">শুধুমাত্র admin লগইন থাকা অবস্থায় যোগ করতে পারবেন</div>
+          <div class="form-row">
+            <label>প্রশ্ন</label>
+            <textarea id="newQuestion" rows="2" placeholder="প্রশ্ন লিখুন..." ></textarea>
+          </div>
+          <div class="form-row">
+            <label>অপশন ১</label>
+            <input id="opt1" type="text" placeholder="অপশন ১" />
+          </div>
+          <div class="form-row">
+            <label>অপশন ২</label>
+            <input id="opt2" type="text" placeholder="অপশন ২" />
+          </div>
+          <div class="form-row">
+            <label>অপশন ৩</label>
+            <input id="opt3" type="text" placeholder="অপশন ৩" />
+          </div>
+          <div class="form-row">
+            <label>অপশন ৪</label>
+            <input id="opt4" type="text" placeholder="অপশন ৪" />
+          </div>
+          <div class="form-row">
+            <label>সঠিক অপশন</label>
+            <select id="correctOpt">
+              <option value="0">অপশন ১</option>
+              <option value="1">অপশন ২</option>
+              <option value="2">অপশন ৩</option>
+              <option value="3">অপশন ৪</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn" id="addQBtn">Add Question</button>
+            <button class="btn secondary" id="clearLocal">Clear Saved</button>
+          </div>
+          <div class="muted" style="margin-top:10px">আপনি যোগ করা প্রশ্ন লোকালি (Browser) এ সংরক্ষণ হবে — সার্ভারে যাবে না।</div>
+        </div>
+      </div>
+
+      <div id="pageResult" style="display:none">
+        <div class="question-box">
+          <div class="final-score" id="resultText"></div>
+          
+          <div id="detailedResults" style="max-height: 400px; overflow-y: auto; margin-top: 10px; padding: 5px;">
+            </div>
+
+          <div style="display:flex;justify-content:center;gap:10px;margin-top:20px">
+            <button class="btn" id="retryBtn">পুনরায় চেষ্টা করো</button>
+            <button class="btn secondary" id="homeBtn">হোম</button>
+          </div>
+        </div>
+      </div>
+    </div> 
+  </div> 
+
+  <script src="script.js"></script>
+</body>
+</html>
